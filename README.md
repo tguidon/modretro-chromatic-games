@@ -44,6 +44,10 @@ A workspace set to the repository root allows the plugin to work with sibling ga
 Selecting a project alone authorizes only that game's directory.
 Finish active play, recordings, and saves before switching games, because selection closes the previous browser preview.
 
+If a cartridge install fails, check the original result and follow its recovery
+guidance before retrying in a fresh temporary ModRetro session. Set that session's
+workspace to the repository root if you need access to a sibling game.
+
 ## Shared tools
 
 The installed plugin, compiler, and emulator dependencies are shared across games and stay outside this repository.
