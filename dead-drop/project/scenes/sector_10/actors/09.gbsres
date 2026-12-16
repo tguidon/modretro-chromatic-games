@@ -74,31 +74,72 @@
             "children": {
               "true": [
                 {
-                  "id": "8bcbc36e-695b-5df7-adaf-a92bc62f6cfa",
-                  "command": "EVENT_DEAD_DROP",
+                  "id": "46d26c05-623e-5038-b57d-60c9d0bcb38d",
+                  "command": "EVENT_IF",
                   "args": {
-                    "op": 6,
-                    "value": 3
-                  }
-                },
-                {
-                  "id": "dcb089e9-c3f5-5866-b80b-15df5a7fc98c",
-                  "command": "EVENT_SET_VALUE",
-                  "args": {
-                    "variable": "4",
-                    "value": {
-                      "type": "number",
-                      "value": 1
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "3"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
                     }
-                  }
-                },
-                {
-                  "id": "c639624d-c1df-5889-a154-4032c750aa66",
-                  "command": "EVENT_TEXT",
-                  "args": {
-                    "text": [
-                      "CHARGE 2 /\nREGULATOR. Next:\nCIPHER VAULT, north",
-                      "of the bridge."
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "id": "8bcbc36e-695b-5df7-adaf-a92bc62f6cfa",
+                        "command": "EVENT_DEAD_DROP",
+                        "args": {
+                          "op": 6,
+                          "value": 3
+                        }
+                      },
+                      {
+                        "id": "dcb089e9-c3f5-5866-b80b-15df5a7fc98c",
+                        "command": "EVENT_SET_VALUE",
+                        "args": {
+                          "variable": "4",
+                          "value": {
+                            "type": "number",
+                            "value": 1
+                          }
+                        }
+                      },
+                      {
+                        "id": "c639624d-c1df-5889-a154-4032c750aa66",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": [
+                            "REGULATOR CHARGE\nARMED. Take the\neast bridge",
+                            "shortcut, then go\nnorth to the Cipher\nVault."
+                          ]
+                        }
+                      }
+                    ],
+                    "false": [
+                      {
+                        "id": "b4b6db2e-6639-549f-9cf6-2eb0f84281b7",
+                        "command": "EVENT_DEAD_DROP",
+                        "args": {
+                          "op": 4,
+                          "value": 0
+                        }
+                      },
+                      {
+                        "id": "cf4cd21c-b6a2-5677-afc0-2a03071e48b1",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": [
+                            "Arm the coolant\ncharge in Pump\nControl first. Take",
+                            "the south hatch."
+                          ]
+                        }
+                      }
                     ]
                   }
                 }

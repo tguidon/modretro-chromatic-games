@@ -5,7 +5,7 @@
   "name": "Sight marker 1",
   "symbol": "actor_s27_5",
   "x": 6,
-  "y": 25,
+  "y": 27,
   "frame": 0,
   "animate": true,
   "spriteSheetId": "6c71cc41-8a11-5d6f-8d60-d4774b552209",

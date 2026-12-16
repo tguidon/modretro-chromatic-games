@@ -60,6 +60,51 @@ static void sound(UBYTE effect){
 }
 static void print_hud(UBYTE pos,const char *s){while(*s&&pos<40){hud[pos++]=192+(*s++-32);}}
 static void digit(UBYTE pos,UBYTE n){hud[pos]=192+16+n;}
+static const char *pause_direction(void){
+ if(sector==24)return "SOUTH TO MESS HALL";
+ if(sector==25)return "SOUTH TO SECURITY";
+ if(sector==26)return "SOUTH TO BRIDGE";
+ if(sector==15)return "SOUTH TO ARCHIVE";
+ if(sector==27)return "SELECT, THEN NORTH";
+ if(phase==0){
+  if(sector==4)return "N: MESS / E: VENT";
+  if(sector==6)return "CENTER TERMINAL";
+  if(sector==5)return "NORTH TO SECURITY";
+  return "NORTH TO CREW";
+ }
+ if(phase==1){
+  if((sector==11&&!blackout)||sector==17)return "USE MINT TERMINAL";
+  return "NORTH TOWARD BRIDGE";
+ }
+ if(phase==2){
+  if(sector==17)return "EAST: PUMP SHORTCUT";
+  if(sector==9)return "USE MINT TERMINAL";
+  return sector<9?"NORTH TO PUMP":"SOUTH TO PUMP";
+ }
+ if(phase==6){
+  if(sector==10)return "USE MINT TERMINAL";
+  return sector<10?"NORTH TO ENGINE":"SOUTH TO ENGINE";
+ }
+ if(phase==3&&sector==10)return "EAST: BRIDGE LIFT";
+ if((phase==3&&sector==18)||(phase==7&&sector==19)||
+    (phase==4&&sector==20)||(phase==5&&sector==23))return "USE MINT TERMINAL";
+ if(phase==3)return "NORTH TO CIPHER";
+ if(phase==7)return "NORTH TO CARGO";
+ if(phase==4)return "NORTH TO UPLINK";
+ return "NORTH TO LIFEBOAT";
+}
+static void draw_pause(void){
+ static const char *objectives[]={
+  "OBJ: ACCESS CARD", "OBJ: BRIDGE MANIFEST", "OBJ: COOLANT CHARGE",
+  "OBJ: CIPHER VAULT", "OBJ: ERASE UPLINK", "OBJ: BOW LIFEBOAT",
+  "OBJ: REGULATOR", "OBJ: GUIDANCE CHARGE"
+ };
+ const char *objective=objectives[phase];
+ if(phase==1&&sector==11&&!blackout)objective="OBJ: BLACKOUT";
+ memset(hud,192,20);
+ print_hud(0,objective);
+ print_hud(20,pause_direction());
+}
 static void draw_hud(void){
  UBYTE i,maxsus=0;WORD px=(PLAYER.pos.x>>5)+8,py=(PLAYER.pos.y>>5)+4;
  if(!hud_ready || (UWORD)(game_time-last_hud_frame)>2){
@@ -76,14 +121,7 @@ static void draw_hud(void){
  else if(maxsus>12)print_hud(13,"SEEN ");
  else if((tile_at(px>>3,py>>3)&16)||blackout)print_hud(13,"HIDDEN");
  else print_hud(13,crouch?"CROUCH":"LIT");
- if(paused){
-  if(phase==0)print_hud(20,"OBJ: SECURITY CARD");
-  if(phase==1)print_hud(20,"OBJ: BRIDGE MANIFEST");
-  if(phase==2)print_hud(20,"OBJ: PUMP + ENGINE");
-  if(phase==3)print_hud(20,"OBJ: CIPHER / CARGO");
-  if(phase==4)print_hud(20,"OBJ: ERASE UPLINK");
-  if(phase==5)print_hud(20,"OBJ: BOW LIFEBOAT");
- }
+ if(paused)draw_pause();
  else if(hack_progress){print_hud(20,"LINK ");for(i=0;i<hack_progress/12;i++)hud[25+i]=(UBYTE)221;}
  else if(notice_timer)print_hud(20,"CHECKPOINT RESTORED");
  else if(room_timer)print_hud(20,sector_names[sector]);
@@ -108,13 +146,13 @@ static void down_guard(UBYTE i){
 void dd_command(SCRIPT_CTX *THIS) OLDCALL BANKED {
  UBYTE value=*(UWORD*)VM_REF_TO_PTR(FN_ARG0),op=*(UWORD*)VM_REF_TO_PTR(FN_ARG1);
  hud_ready=0;
- if(op==0){memset(dead,0,sizeof(dead));health=5;ammo=12;crouch=0;blackout=0;lockdown=0;phase=0;mission_seconds=clock_tick=kills=alerts=deaths=0;}
+ if(op==0){memset(dead,0,sizeof(dead));dead[27]=15;health=5;ammo=12;crouch=0;blackout=0;lockdown=0;phase=0;mission_seconds=clock_tick=kills=alerts=deaths=0;}
  if(op==1){sector=value;ready=0;room_timer=180;}
  if(op==2){health=5;ammo+=value;if(ammo>24)ammo=24;sound(1);}
  if(op==3)blackout=1;
  if(op==4){ui_set_pos(7,144);}
- if(op==5){UBYTE j;lockdown=1;for(j=8;j<17;j++)dead[j]=0;}
- if(op==6)phase=value;
+ if(op==5){lockdown=1;dead[9]=dead[10]=0;}
+ if(op==6&&value<8)phase=value;
 }
 void stealth_init(void) BANKED {
  camera_offset_x=0;camera_offset_y=0;camera_deadzone_x=8;camera_deadzone_y=8;
@@ -123,6 +161,12 @@ void stealth_init(void) BANKED {
 }
 static void prepare_room(void){
  UBYTE i;entry_x=PLAYER.pos.x;entry_y=PLAYER.pos.y;alert_timer=0;invuln=90;notice_timer=0;
+ if(lockdown&&(sector==9||sector==10)){
+  actors[1].pos.x=6U*256;actors[1].pos.y=23U*256;
+  actors[2].pos.x=31U*256;actors[2].pos.y=25U*256;
+  actor_set_dir(&actors[1],DIR_UP,0);
+  actor_set_dir(&actors[2],DIR_LEFT,0);
+ }
  for(i=0;i<4;i++){
   origin_x[i]=actors[i+1].pos.x;origin_y[i]=actors[i+1].pos.y;
   suspicion[i]=0;guard_hp[i]=1;turn_wait[i]=i*10;shot_wait[i]=90;

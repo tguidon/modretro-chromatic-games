@@ -31,7 +31,7 @@
             "id": "5c55d86c-a822-5231-8755-d04e5027e5f9",
             "command": "EVENT_SWITCH_SCENE",
             "args": {
-              "sceneId": "b4c165ce-da46-555d-8ad6-c61f771cc326",
+              "sceneId": "80d2f798-7f98-506f-a116-66262dde3920",
               "x": {
                 "type": "number",
                 "value": 6
@@ -59,7 +59,8 @@
             "command": "EVENT_TEXT",
             "args": {
               "text": [
-                "Copy the access\ncard at the north\nterminal."
+                "Copy the access\ncard at the mint\nterminal in the",
+                "center of Security."
               ]
             }
           },

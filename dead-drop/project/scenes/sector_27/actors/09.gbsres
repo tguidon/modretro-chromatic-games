@@ -4,8 +4,8 @@
   "_index": 8,
   "name": "Mission terminal",
   "symbol": "actor_s27_9",
-  "x": 29,
-  "y": 6,
+  "x": 7,
+  "y": 25,
   "frame": 0,
   "animate": true,
   "spriteSheetId": "09a1f417-09ef-58d2-93bf-6e3797e697cf",
@@ -31,8 +31,8 @@
       "command": "EVENT_TEXT",
       "args": {
         "text": [
-          "The hatch north\nleads deeper into\nthe tanker. Follow",
-          "mint arrows."
+          "VENTILATION. Press\nSELECT to crouch\nthrough the",
+          "grating. The far\nhatch leads into\nSecurity."
         ]
       }
     }

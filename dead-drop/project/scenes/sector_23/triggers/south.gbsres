@@ -13,7 +13,7 @@
       "id": "9656b8ff-c971-5983-ad1f-b3690a6799f8",
       "command": "EVENT_SWITCH_SCENE",
       "args": {
-        "sceneId": "98226bba-f4cf-5563-ab4e-a031b5ece95f",
+        "sceneId": "9028e090-b486-55fa-b30a-f0b884f2776c",
         "x": {
           "type": "number",
           "value": 31

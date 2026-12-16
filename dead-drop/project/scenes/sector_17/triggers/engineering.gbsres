@@ -1,0 +1,87 @@
+{
+  "_resourceType": "trigger",
+  "id": "97d08118-874a-5d6d-8d44-c0c41531e83e",
+  "_index": 3,
+  "name": "engineering",
+  "symbol": "trigger_s17_engineering",
+  "leaveScript": [],
+  "x": 35,
+  "y": 27,
+  "width": 2,
+  "height": 4,
+  "script": [
+    {
+      "id": "003ce1f4-bd15-51f9-8873-d5d1acce0f15",
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "0"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 1
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "id": "c78e5f0b-7ecc-566a-92b1-4ddaeb676501",
+            "command": "EVENT_SWITCH_SCENE",
+            "args": {
+              "sceneId": "80d2f798-7f98-506f-a116-66262dde3920",
+              "x": {
+                "type": "number",
+                "value": 28
+              },
+              "y": {
+                "type": "number",
+                "value": 8
+              },
+              "direction": "up",
+              "fadeSpeed": "2"
+            }
+          }
+        ],
+        "false": [
+          {
+            "id": "999ef094-16eb-5a34-848c-eed6a1369ee7",
+            "command": "EVENT_DEAD_DROP",
+            "args": {
+              "op": 4,
+              "value": 0
+            }
+          },
+          {
+            "id": "429ffafb-d9df-5753-be0f-2e216dc691e1",
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": [
+                "Pump shortcut\nlocked. Copy the\nbridge manifest",
+                "first."
+              ]
+            }
+          },
+          {
+            "id": "41ba316e-5322-56fd-a85b-9bc52c80394a",
+            "command": "EVENT_ACTOR_SET_POSITION",
+            "args": {
+              "actorId": "player",
+              "x": {
+                "type": "number",
+                "value": 32
+              },
+              "y": {
+                "type": "number",
+                "value": 28
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

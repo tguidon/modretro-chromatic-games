@@ -9,8 +9,8 @@ all characters, story, maps, and new artwork are original.
 ## Play
 
 Open `project.gbsproj` through the ModRetro plugin or GB Studio 4.3.2.
-The cartridge is `build/dead-drop.gbc`; the latest official browser export is
-`build/web-combat` (the earlier `build/web` export is retained).
+The redesigned mission cartridge is `build/dead-drop-mission.gbc`. Its
+official browser export is `build/web-mission`.
 This is a color-only cartridge, not an original monochrome Game Boy game.
 
 | Control | Action |
@@ -20,7 +20,7 @@ This is a color-only cartridge, not an original monochrome Game Boy game.
 | Hold A near a mint terminal | Establish a three-second link, then interact |
 | B | Fire the silenced pistol in the facing direction |
 | Select | Toggle crouching; crawl through grated passages |
-| Start | Pause and show the current mission objective |
+| Start | Pause to see the objective and directions to the next step |
 
 Browser keys: arrows, Z = A, X = B, P = Select, Enter = Start. Press A to
 advance radio messages. If a guard is within knife range, A attacks first;
@@ -48,31 +48,25 @@ an exact running build; they are not compatible across changed ROMs.
 
 ## One mission, three acts
 
-There are **28 playable compartments plus the title scene**, 40 × 36 tiles each.
-The main route has 24 compartments, plus four side areas. The required return
-journey brings the main mission to roughly 40 compartment visits.
+The main mission uses **15 compartments**, with five optional areas and two
+routes into Security. The earlier layouts remain available in the native
+project for editing.
 
-1. **Infiltrate:** boarding platform → aft winch deck → container spine → customs
-   → crew passage → mess → security. Copy the access card.
-2. **Identify:** service trunk → ballast → pump → engine → generator. Black out
-   the cargo lights. Continue through lower hold, tank catwalk, archive, radio,
-   officers' quarters, and bridge. Copy the manifest and arming codes.
-3. **Sabotage and escape:** return south to pump control and plant the coolant
-   charge, then north one room to arm the engine regulator. The manifest causes
-   new security teams to enter engineering. Return north through the bridge,
-   unlock the cipher vault, plant the third charge in missile cargo, erase the
-   launch uplink, and escape through foredeck, crane gantry, and lifeboat.
+1. **Infiltrate.** Reach Crew Passage from the Container Spine. Go north
+   through the guarded Mess Hall, or take the east hatch into Ventilation.
+   Press Select to fit through the grated duct. Both routes reach the Security
+   Office, where the mint terminal in the center booth has the access card.
+2. **Identify.** Cross Pump Control and the Engine Room. Cut the lights at the
+   Generator, then continue through the Signal Archive to the Bridge and copy
+   the manifest.
+3. **Sabotage and escape.** Use the Bridge's east shortcut to Pump Control.
+   Arm the coolant charge, then take the north hatch and arm the regulator.
+   The Engine Room's east lift returns you to the Bridge. Proceed through the
+   Cipher Vault, Missile Cargo, and Launch Control to the Lifeboat.
 
-Side hatches: crew passage → ventilation; mess → infirmary; security → armory;
-officers' quarters → chart room. Ventilation links to ballast after acquiring
-the access card. Optional intel is in the archive, radio room, and chart room.
-Collecting all three changes the debrief.
-
-**Pacing target:** 15–30 minutes for a first, exploratory stealth run. This is a
-design target, not a measured human playtest result. A guided emulator run using
-known routes reached the ending in about 11.5 minutes of emulated time, including
-briefings, failed approaches, and checkpoint recovery. Skipping optional
-rooms and knowing the routes can shorten the mission substantially.
+The Mess Hall leads east to the Infirmary, and Security leads east to the
+Armory. Optional intel is in Signal Archive, its adjoining Radio Room, and the
+Chart Room off the Bridge. Collecting all three changes the debrief.
 
 ## Native implementation
 
@@ -91,25 +85,25 @@ rooms and knowing the routes can shorten the mission substantially.
   walking frames and adds directional combat poses and effects. Editable frames
   and timing notes are in `design/combat`; `combat_fx.c` animates the existing
   shared effect actor without changing combat damage or ammunition rules.
-- `tools/author_world.py` reconstructs this game's deterministic authored world.
-  It is an authoring recipe, not a migration for user-edited scenes. Preserve
+- `tools/author_world.py` reconstructs the world and calls `tools/author_mission.py`
+  for the current mission routes, room art, and destination signs. Preserve
   subsequent manual scene edits before deliberately regenerating.
-- `tools/check_world.py` checks standing-route connectivity, side-door access,
-  collision dimensions, and actor counts. It does not emulate the cartridge.
+- `tools/check_world.py` checks the route graph, objective gates, safe landings,
+  terminal access, and the crouch requirement in Ventilation.
 
 ## Build and verify
 
 Use the shared managed ModRetro toolchain. Do not install a second compiler.
 
 1. `session_status`, then `project_select` with this absolute `project.gbsproj`.
-2. `rom_build` with `outputPath: "build/dead-drop.gbc"` and optional
+2. `rom_build` with `outputPath: "build/dead-drop-mission.gbc"` and optional
    `captureDebugArtifacts: true`.
 3. Pass the returned absolute `outputPath` to `rom_inspect` and `emulator_run`.
 4. Use `web_preview` for the official Binjgb player, exclusively in Codex's
    built-in browser. Preserve active human play before refreshing.
 5. Test with bounded `emulator_step` inputs and inert `emulator_observe`.
 
-Run source checks with `python3 tools/check_world.py`. Art regeneration requires
+Run source checks with `python3 tools/check_world.py`. World and art regeneration require
 Pillow, available in the shared toolchain's existing emulator Python environment.
 The imported sprite/background `.gbsres` files are committed native resources;
 asset imports do not need to be repeated.

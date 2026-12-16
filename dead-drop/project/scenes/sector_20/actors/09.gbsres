@@ -151,8 +151,8 @@
                                     "command": "EVENT_TEXT",
                                     "args": {
                                       "text": [
-                                        "UPLINK ERASED.\nCharges will fire\nafter extraction.",
-                                        "Reach the bow\nlifeboat."
+                                        "UPLINK ERASED. The\ncharges will fire\nafter extraction.",
+                                        "Take the north\nhatch to the\nlifeboat."
                                       ]
                                     }
                                   }

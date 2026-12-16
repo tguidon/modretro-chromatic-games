@@ -28,20 +28,132 @@
       "children": {
         "true": [
           {
-            "id": "bf80b23a-cbd3-5e23-a135-770119cedc07",
-            "command": "EVENT_SWITCH_SCENE",
+            "id": "c52d513d-103c-550c-b7cd-7ddc77e54259",
+            "command": "EVENT_IF",
             "args": {
-              "sceneId": "905eb077-4e2f-5ff7-90bc-94cc8a479d37",
-              "x": {
-                "type": "number",
-                "value": 6
-              },
-              "y": {
-                "type": "number",
-                "value": 29
-              },
-              "direction": "up",
-              "fadeSpeed": "2"
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "3"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "99383e0a-283f-56d0-bb60-249480ac8147",
+                  "command": "EVENT_IF",
+                  "args": {
+                    "condition": {
+                      "type": "eq",
+                      "valueA": {
+                        "type": "variable",
+                        "value": "4"
+                      },
+                      "valueB": {
+                        "type": "number",
+                        "value": 1
+                      }
+                    }
+                  },
+                  "children": {
+                    "true": [
+                      {
+                        "id": "bf80b23a-cbd3-5e23-a135-770119cedc07",
+                        "command": "EVENT_SWITCH_SCENE",
+                        "args": {
+                          "sceneId": "905eb077-4e2f-5ff7-90bc-94cc8a479d37",
+                          "x": {
+                            "type": "number",
+                            "value": 6
+                          },
+                          "y": {
+                            "type": "number",
+                            "value": 29
+                          },
+                          "direction": "up",
+                          "fadeSpeed": "2"
+                        }
+                      }
+                    ],
+                    "false": [
+                      {
+                        "id": "df6ce2b0-04b4-5b0c-96e9-414534b27003",
+                        "command": "EVENT_DEAD_DROP",
+                        "args": {
+                          "op": 4,
+                          "value": 0
+                        }
+                      },
+                      {
+                        "id": "9fbc372f-0390-5efa-89b1-68caa4bd9a8e",
+                        "command": "EVENT_TEXT",
+                        "args": {
+                          "text": [
+                            "Arm both\nEngineering charges\nfirst. Use the east",
+                            "pump shortcut."
+                          ]
+                        }
+                      },
+                      {
+                        "id": "65404212-a951-5df8-b3e0-537632e7d4b1",
+                        "command": "EVENT_ACTOR_SET_POSITION",
+                        "args": {
+                          "actorId": "player",
+                          "x": {
+                            "type": "number",
+                            "value": 31
+                          },
+                          "y": {
+                            "type": "number",
+                            "value": 5
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "false": [
+                {
+                  "id": "4cb6384e-07fc-52ed-99f0-bb94d2a638de",
+                  "command": "EVENT_DEAD_DROP",
+                  "args": {
+                    "op": 4,
+                    "value": 0
+                  }
+                },
+                {
+                  "id": "2d66a7a8-262f-54b8-b916-ba9385912c90",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": [
+                      "Arm both\nEngineering charges\nfirst. Use the east",
+                      "pump shortcut."
+                    ]
+                  }
+                },
+                {
+                  "id": "2f5fb0b1-001c-526f-8489-de268a5ed069",
+                  "command": "EVENT_ACTOR_SET_POSITION",
+                  "args": {
+                    "actorId": "player",
+                    "x": {
+                      "type": "number",
+                      "value": 31
+                    },
+                    "y": {
+                      "type": "number",
+                      "value": 5
+                    }
+                  }
+                }
+              ]
             }
           }
         ],

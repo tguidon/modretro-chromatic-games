@@ -94,8 +94,9 @@
             "command": "EVENT_TEXT",
             "args": {
               "text": [
-                "ENGINE ROOM.\nRemember this\nregulator. Return",
-                "after copying the\nBRIDGE manifest.\nKeep going north."
+                "ENGINE ROOM.\nContinue north to\nthe generator. The",
+                "east lift returns\nto the bridge after\nboth charges are",
+                "armed."
               ]
             }
           }

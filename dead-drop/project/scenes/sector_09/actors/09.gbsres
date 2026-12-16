@@ -74,6 +74,14 @@
             "children": {
               "true": [
                 {
+                  "id": "59740462-42ad-572e-9f87-6ba676b91807",
+                  "command": "EVENT_DEAD_DROP",
+                  "args": {
+                    "op": 6,
+                    "value": 6
+                  }
+                },
+                {
                   "id": "20daead5-6231-5196-a955-7a422b6400ec",
                   "command": "EVENT_SET_VALUE",
                   "args": {
@@ -89,8 +97,8 @@
                   "command": "EVENT_TEXT",
                   "args": {
                     "text": [
-                      "CHARGE 1 / COOLANT.\nArmed remotely.\nNext: ENGINE ROOM,",
-                      "one sector north."
+                      "COOLANT CHARGE\nARMED. Go north to\nthe Engine Room and",
+                      "arm the regulator."
                     ]
                   }
                 }

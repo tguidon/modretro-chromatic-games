@@ -20,9 +20,9 @@
         },
         "y": {
           "type": "number",
-          "value": 5
+          "value": 28
         },
-        "direction": "down",
+        "direction": "left",
         "fadeSpeed": "2"
       }
     }

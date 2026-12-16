@@ -56,6 +56,14 @@
         ],
         "false": [
           {
+            "id": "4c7374a0-26d1-5fda-b953-cb4ba150aaa3",
+            "command": "EVENT_DEAD_DROP",
+            "args": {
+              "op": 6,
+              "value": 7
+            }
+          },
+          {
             "id": "08701494-7e49-54bb-b6f7-3d41abe82cef",
             "command": "EVENT_SET_VALUE",
             "args": {

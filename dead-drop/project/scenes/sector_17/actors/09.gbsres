@@ -49,8 +49,8 @@
             "command": "EVENT_TEXT",
             "args": {
               "text": [
-                "Arm both\nengineering\ncharges, then",
-                "return north to the\nCIPHER VAULT."
+                "Use the east pump\nshortcut if the\ncharges are still",
+                "missing."
               ]
             }
           }
@@ -88,10 +88,9 @@
             "command": "EVENT_TEXT",
             "args": {
               "text": [
-                "MANIFEST COPIED.\nArming codes\nacquired. Return",
-                "SOUTH: PUMP\nCONTROL, then\nENGINE ROOM.",
-                "Security teams are\nmoving into\nengineering. New",
-                "patrols are on your\nreturn route."
+                "MANIFEST COPIED.\nThe east pump\nshortcut is open.",
+                "Arm the coolant and\nregulator charges.",
+                "Security teams are\nmoving into\nEngineering."
               ]
             }
           }

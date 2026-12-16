@@ -120,8 +120,9 @@ for n,r in enumerate(rooms):
  if n in side:
   trigger('side',35,27,2,4,[trans(side[n])])
  if n in sideback:
-  trigger('south',4,32,6,2,[trans(sideback[n],34,28,'left')])
-  if n==27:trigger('north',29,2,6,2,[iff(1,[trans(8)],[cmd(4),text('Service grille locked. Get the SECURITY card first. Return through the south hatch.'),ev('EVENT_ACTOR_SET_POSITION',{'actorId':'player','x':{'type':'number','value':31},'y':{'type':'number','value':5}})])])
+  # Leave a full sprite width between the player and the east-door trigger.
+  trigger('south',4,32,6,2,[trans(sideback[n],31,28,'left')])
+  if n==27:trigger('north',29,2,6,2,[iff(1,[trans(8)],[cmd(4),text('Service grille locked. Use the south hatch.|In Crew Passage, take the north hatch to Mess Hall.|Go north again. Hold A at the mint Security terminal.'),ev('EVENT_ACTOR_SET_POSITION',{'actorId':'player','x':{'type':'number','value':31},'y':{'type':'number','value':5}})])])
 # Retain original scene ID as the title scene; imported workshop remains preserved.
 title=base.copy();title.update({'name':'Dead Drop / Title','type':'LOGO','backgroundId':asset('title','backgrounds'),'paletteIds':pals,'collisions':'','script':[ev('EVENT_ACTOR_HIDE',{'actorId':'player'}),ev('EVENT_SET_INPUT_SCRIPT',{'input':['start'],'override':True},{'true':[cmd(0)]+[setv(i,0) for i in list(range(11))+list(range(100,128))+list(range(200,228))]+[trans(0)]})],'x':0,'y':0})
 save(ROOT/'project/scenes/start/scene.gbsres',title)
@@ -129,3 +130,6 @@ settings=load(ROOT/'project/settings.gbsres');settings.update({'defaultSceneType
 save(ROOT/'project/settings.gbsres',settings)
 vars=load(ROOT/'project/variables.gbsres');vars['variables']=[{'id':str(i),'name':name,'symbol':'var_'+name.lower().replace(' ','_')} for i,name in enumerate(['Manifest','Access card','Blackout','Coolant charge','Regulator charge','Guidance charge','Uplink erased','Archive intel','Radio intel','Chart intel','Cipher'])]+[{'id':str(100+n),'name':f'Visited sector {n+1}','symbol':f'var_visit_{n}'} for n in range(28)]+[{'id':str(200+n),'name':f'Supply sector {n+1}','symbol':f'var_supply_{n}'} for n in range(28)];save(ROOT/'project/variables.gbsres',vars)
 print(f'Authored 29 scenes, 280 actors, native transitions and {serial} events.')
+
+from author_mission import author_mission
+author_mission()

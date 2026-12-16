@@ -94,8 +94,8 @@
             "command": "EVENT_TEXT",
             "args": {
               "text": [
-                "PUMP CONTROL.\nCharges need the\nmanifest arming",
-                "codes. Scout this\nroom, then continue\nto the BRIDGE."
+                "PUMP CONTROL.\nContinue north to\nthe bridge for",
+                "arming codes."
               ]
             }
           }

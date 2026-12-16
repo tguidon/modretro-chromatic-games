@@ -1,0 +1,143 @@
+{
+  "_resourceType": "trigger",
+  "id": "7ee9fd70-2044-576e-bee4-e18a25d0ccb4",
+  "_index": 3,
+  "name": "return",
+  "symbol": "trigger_s10_return",
+  "leaveScript": [],
+  "x": 35,
+  "y": 27,
+  "width": 2,
+  "height": 4,
+  "script": [
+    {
+      "id": "c675a526-8b0a-50f9-bf2e-3095288d1b75",
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "eq",
+          "valueA": {
+            "type": "variable",
+            "value": "3"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 1
+          }
+        }
+      },
+      "children": {
+        "true": [
+          {
+            "id": "9eb1f373-dce9-5d61-88f3-1789ac862bd2",
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "eq",
+                "valueA": {
+                  "type": "variable",
+                  "value": "4"
+                },
+                "valueB": {
+                  "type": "number",
+                  "value": 1
+                }
+              }
+            },
+            "children": {
+              "true": [
+                {
+                  "id": "b899d9b0-8615-530f-8922-6b15640cfa55",
+                  "command": "EVENT_SWITCH_SCENE",
+                  "args": {
+                    "sceneId": "304d6e6d-d49b-5b01-b105-7e8838813c3a",
+                    "x": {
+                      "type": "number",
+                      "value": 31
+                    },
+                    "y": {
+                      "type": "number",
+                      "value": 28
+                    },
+                    "direction": "left",
+                    "fadeSpeed": "2"
+                  }
+                }
+              ],
+              "false": [
+                {
+                  "id": "d86f28bd-a14d-5444-b029-3dbd109d28e1",
+                  "command": "EVENT_DEAD_DROP",
+                  "args": {
+                    "op": 4,
+                    "value": 0
+                  }
+                },
+                {
+                  "id": "2c1fd6e9-f6e8-5905-a2ff-f9dbebc93350",
+                  "command": "EVENT_TEXT",
+                  "args": {
+                    "text": [
+                      "Bridge shortcut\nlocked. Arm the\npump and engine",
+                      "charges first."
+                    ]
+                  }
+                },
+                {
+                  "id": "2d7764b5-fea5-5809-86b8-55027eefe950",
+                  "command": "EVENT_ACTOR_SET_POSITION",
+                  "args": {
+                    "actorId": "player",
+                    "x": {
+                      "type": "number",
+                      "value": 32
+                    },
+                    "y": {
+                      "type": "number",
+                      "value": 28
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "false": [
+          {
+            "id": "67b5d14f-e87b-5f39-b6f6-ac836c3d9c38",
+            "command": "EVENT_DEAD_DROP",
+            "args": {
+              "op": 4,
+              "value": 0
+            }
+          },
+          {
+            "id": "1110dc7b-318d-5fab-aebe-64f416d0f9e6",
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": [
+                "Bridge shortcut\nlocked. Arm the\npump and engine",
+                "charges first."
+              ]
+            }
+          },
+          {
+            "id": "62b10b66-d2fa-5e27-9869-5363b3d1e1b2",
+            "command": "EVENT_ACTOR_SET_POSITION",
+            "args": {
+              "actorId": "player",
+              "x": {
+                "type": "number",
+                "value": 32
+              },
+              "y": {
+                "type": "number",
+                "value": 28
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

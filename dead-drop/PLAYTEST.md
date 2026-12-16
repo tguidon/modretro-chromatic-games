@@ -1,6 +1,35 @@
 # Dead Drop validation
 
-## Current cartridge: combat animation update
+## Current cartridge: shortened mission
+
+- ROM: `build/dead-drop-mission.gbc`, 524,288 bytes, valid CGB-only MBC5.
+- SHA-256: `41fd3ba193fcf096776ac0db704756dd334871515a0a6669b431da8cfd3e614f`.
+- GB Studio 4.3.2 completed the native build. The CLI emitted its existing Node
+  deprecation warning.
+- The official `build/web-mission` preview booted to the title in Codex. The
+  gameplay checks below ran the exact native ROM in PyBoy 2.7.0.
+
+Each run began at the title. Ordinary controller inputs drove movement, dialogue,
+and terminal interactions. Read-only coordinates and flags verified the
+transitions and objectives.
+
+| Run | Emulator frames | Input and observed result |
+| --- | ---: | --- |
+| Duct route | 4,243–4,279 | Start opened the objective and directions in Crew Passage. |
+| Duct route | 5,275–6,064 | Right for 70 frames stopped at the grating while standing. Select enabled the crossing. The upper hatch led to the west entrance of Security. |
+| Duct route | 6,948–7,233 | A for 285 frames copied the access card. |
+| Duct exit | 5,234–5,369 | Down for 100 frames and 35 neutral frames left the player in Crew Passage. |
+| Main route | 5,291–8,432 | Reached Security through Mess Hall and copied the access card with A for 285 frames. |
+| Main route | 15,860–19,704 | Right for 35 frames reached the locked Pump shortcut. After copying the manifest, the same hatch led directly to Pump Control. |
+| Main route | 20,323–25,236 | Held A for 285 frames at each Engineering terminal. Returned to the Bridge via the Engine Room lift. |
+| Main route | 26,048–34,156 | Cracked the cipher, completed the remaining objectives, extracted at the Lifeboat, and returned to the title. |
+
+The source checker verified all active door landings and paths, standing versus
+crouched access in Ventilation, and the shortcut and progression gates. Optional
+intel and the all-intel ending were outside the runtime runs. Physical cartridge
+play and first-time human play remain unverified.
+
+## Previous cartridge: combat animation update
 
 - ROM: `build/dead-drop.gbc`, built with the shared native GB Studio 4.3.2 CLI.
 - SHA-256: `bc7c5b1fc864da6cb1500479bbc16d864001dc7d80f847a5154e614bea71aa61`.

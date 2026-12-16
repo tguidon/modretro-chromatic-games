@@ -1,0 +1,31 @@
+{
+  "_resourceType": "trigger",
+  "id": "833b6da7-b8c0-512c-8a74-2fe426a81bb3",
+  "_index": 4,
+  "name": "chart",
+  "symbol": "trigger_s17_chart",
+  "leaveScript": [],
+  "x": 35,
+  "y": 13,
+  "width": 2,
+  "height": 3,
+  "script": [
+    {
+      "id": "1c7c6a4b-2eb9-52c0-83cb-f6a69ffcd82c",
+      "command": "EVENT_SWITCH_SCENE",
+      "args": {
+        "sceneId": "674410bf-9071-505d-bed7-4f5e81b8dc95",
+        "x": {
+          "type": "number",
+          "value": 6
+        },
+        "y": {
+          "type": "number",
+          "value": 29
+        },
+        "direction": "up",
+        "fadeSpeed": "2"
+      }
+    }
+  ]
+}

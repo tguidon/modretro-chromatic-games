@@ -4,8 +4,8 @@
   "_index": 8,
   "name": "Mission terminal",
   "symbol": "actor_s6_9",
-  "x": 29,
-  "y": 6,
+  "x": 22,
+  "y": 14,
   "frame": 0,
   "animate": true,
   "spriteSheetId": "09a1f417-09ef-58d2-93bf-6e3797e697cf",
@@ -49,7 +49,7 @@
             "command": "EVENT_TEXT",
             "args": {
               "text": [
-                "The card opens\nSERVICE TRUNK."
+                "The north hatch to\nPump Control is\nopen."
               ]
             }
           }
@@ -79,8 +79,8 @@
             "command": "EVENT_TEXT",
             "args": {
               "text": [
-                "ACCESS CARD COPIED.\nThe service trunk\nis open. An armory",
-                "door is in the east\nwall."
+                "ACCESS CARD COPIED.\nTake the north\nhatch to Pump",
+                "Control."
               ]
             }
           }
