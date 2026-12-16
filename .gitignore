@@ -1,0 +1,13 @@
+# macOS metadata
+.DS_Store
+._*
+
+# Generated game files
+/*/build/
+/*/artifacts/
+/*/captures/
+/*/save-states/
+
+# Python caches
+__pycache__/
+*.pyc
